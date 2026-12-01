@@ -30,6 +30,23 @@ Dans le `.claude/settings.json` commité du projet, pour que tout collaborateur 
 }
 ```
 
+## Le process feature
+
+1. `cadre 1234` (ticket Azure DevOps), `cadre <référence Vikunja / Notion>` ou `cadre : <demande en texte>` : l'agent `ticket-framer` (Sonnet) propose un niveau, des critères d'acceptation et les questions utiles.
+2. Tu tranches ; le cadrage validé est le contrat.
+3. Le niveau (léger, intermédiaire, complet, à découper) choisit le parcours de `workflow-sdd` : spec ou non, nombre de lots.
+
+Cas d'évaluation et résultats : `evals/`.
+
+## Avant de pousser
+
+```
+node --test "scripts/*.test.js"
+node scripts/validate-plugin.js
+```
+
+Le validateur vérifie les en-têtes des skills et agents, les modèles et le format de version.
+
 ## Dérogations
 
 Une règle du projet l'emporte sur le socle ; Claude signale l'écart.
