@@ -14,10 +14,17 @@ Tu rapportes, tu n'interprètes pas : aucune hypothèse sur la cause d'un échec
 Sortie, 15 lignes au plus :
 
 ```
+Verdict : OK | ÉCHEC | AUCUN TEST
 Commande : <commande> (code de sortie <n>)
 Résultat : <passés> passés, <échoués> échoués, <ignorés> ignorés
 Échecs :
 - <nom du test> — <fichier:ligne> — <message, attendu / obtenu>
+- … et <n> autres échecs non listés
 ```
 
-La commande ne démarre pas, ou la compilation échoue : rends la commande, le code de sortie et les 5 premières lignes d'erreur, telles quelles.
+Verdict :
+- Code de sortie non nul : toujours ÉCHEC, même sans compteurs lisibles (crash, délai dépassé).
+- Aucun test nommé exécuté (0 test, ou seuls des fichiers comptés comme tests, comme le fait `node --test` sur un fichier sans `test(...)`) : AUCUN TEST, jamais OK.
+- OK seulement avec un code de sortie nul et au moins un test nommé passé.
+
+La commande ne démarre pas ou la compilation échoue : verdict ÉCHEC, la commande, le code de sortie et jusqu'à 5 lignes contenant l'erreur (`error`, `Error`, `FAIL`), telles quelles, pas les premières lignes de la sortie. Commande impossible à déterminer : le dire et s'arrêter, sans en deviner une.

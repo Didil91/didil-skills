@@ -51,7 +51,7 @@ S'appuie sur superpowers (7.x). Ce skill prime sur superpowers pour les points c
 - Exécution native : la suite complète de tests (fin de tâche, fin de lot) passe par l'agent `test-runner` (Haiku), qui ne renvoie qu'un résumé. Les étapes rouge / vert du TDD restent lancées directement : l'échec exact doit être lu.
 
 ## Fin de lot
-1. Lancer l'agent `test-runner` sur la suite complète, puis l'agent `silent-failure-hunter` sur le diff du lot ; ses constats entrent dans la relecture. Lot transverse ou à risque : vérification « après l'implémentation » de `change-impact`.
+1. Lancer l'agent `test-runner` sur la suite complète : un verdict autre que OK arrête la fin de lot, on corrige avant toute relecture. Puis l'agent `silent-failure-hunter` sur le diff du lot ; ses constats entrent dans la relecture. Lot transverse ou à risque : vérification « après l'implémentation » de `change-impact`.
 2. Un seul message de relecture, structuré par tâche : ce qui a été fait, impacts, choix pris sans l'utilisateur, choix qui lui restent. L'utilisateur creuse une tâche s'il le souhaite.
 3. Avec un cadrage ou des critères validés dans le chat, dans le même message, un tableau Critère / Test / Statut (`couvert`, `sans test`, `non testable : <raison>`) pour les critères affectés à ce lot ; le dernier lot reprend tous les critères. Un critère `sans test` bloque le rapatriement. `non testable` est seulement proposé avec sa raison : c'est l'utilisateur qui l'accepte ou non.
 4. Dans le même message, tous les commits du lot, chacun avec un tableau Fichier / Changement / Pourquoi tiré de `git show` et son message. L'utilisateur valide en une fois ou raye ce qui ne va pas.

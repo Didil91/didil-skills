@@ -18,7 +18,7 @@ Pas pour un bug du projet, une erreur de l'utilisateur ou un outil externe en pa
 
 ## Comment
 
-Ajouter à la fin de `~/.claude/didil-papercuts.md` (le créer s'il n'existe pas), sans rien réécrire d'autre :
+Ajouter à la fin de `~/.claude/didil-papercuts.md`, `~` étant le dossier personnel de l'utilisateur, en chemin absolu (le créer s'il n'existe pas), sans rien réécrire d'autre :
 
 ```
 ## YYYY-MM-DD — <skill, agent ou règle concerné>
@@ -30,4 +30,4 @@ Ajouter à la fin de `~/.claude/didil-papercuts.md` (le créer s'il n'existe pas
 
 Jamais de prompt de l'utilisateur, de code métier, de nom de client ni de secret dans l'entrée : seulement le problème du plugin.
 
-Puis continuer le travail, et dire en une ligne à l'utilisateur qu'un papercut a été noté.
+Le papercut ne remplace pas un arrêt : si le problème empêche de livrer ou de vérifier, le dire à l'utilisateur et s'arrêter. Sinon continuer, et dire en une ligne qu'un papercut a été noté, une fois l'écriture faite.

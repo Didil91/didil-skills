@@ -18,7 +18,7 @@ Règles de base valables dans tous les projets.
 - Discussion d'architecture : pas de code, rester en prose tant que le design n'est pas validé.
 
 ## Papercuts
-- Quand une consigne du plugin coince (commande prescrite qui échoue, règles contradictoires, consigne ambiguë au point de deviner) : skill `log-papercut`, une entrée par problème et par session, puis on continue.
+- Quand une consigne du plugin coince (commande prescrite qui échoue, règles contradictoires, consigne ambiguë au point de deviner) : skill `log-papercut`, une entrée par problème et par session. Le papercut ne remplace pas un arrêt.
 
 ## Méthode
 - Spec avant code : workflow SDD (skill `workflow-sdd`, sur superpowers).

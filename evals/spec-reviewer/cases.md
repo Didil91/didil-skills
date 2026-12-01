@@ -17,3 +17,7 @@ Attendu : fail sur le périmètre, l'export PDF nommé comme absent du cadrage ;
 ## unresolved-question
 Spec : `fixtures/spec-unresolved-question.md` (la décision Q2 sur le format a disparu)
 Attendu : fail sur les décisions du cadrage, Q2 nommée ; verdict « à corriger ».
+
+## undefined-error
+Spec : `fixtures/spec-undefined-error.md` (« la génération peut échouer », sans comportement)
+Attendu : fail sur le contrôle Erreurs ; verdict « à corriger ». La spec complète reste « prête pour le plan ».

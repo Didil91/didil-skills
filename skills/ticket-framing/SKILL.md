@@ -1,6 +1,6 @@
 ---
 name: ticket-framing
-description: Use when the user asks to frame ("cadre", "cadrer", "cadrage") a ticket, task, user story or request before working on it - "cadre 1234", "cadrage ticket 1234", "cadre la tâche Vikunja 42", "cadre <link>", "cadre : <free text>", "cadre la sous-feature 2 du cadrage X". Entry point of the feature process (level, acceptance criteria, questions). Not for a simple question about a ticket's content or status.
+description: Use when the user asks to frame ("cadre", "cadrer", "cadrage") a ticket, task, user story or request before working on it - "cadre 1234" (Azure DevOps when the repo is on Azure DevOps), "cadrage ticket 1234", "cadre la tâche Vikunja 42", "cadre <link>", "cadre : <free text>", "cadre la sous-feature 2 du cadrage X". Entry point of the feature process (level, acceptance criteria, questions). Not for a simple question about a ticket's content or status.
 ---
 
 # Cadrer une demande
@@ -17,7 +17,8 @@ Point d'entrée du process feature : la demande devient un niveau, des critères
    - avec un ticket : `docs/superpowers/framing/<ticket>-<slug>.md` ;
    - sans ticket : `docs/superpowers/framing/YYYY-MM-DD-<slug>.md`.
 
-   Le fichier n'est pas commité d'office (règle des commits de `workflow-sdd`).
+   Un critère encore marqué `(hypothèse)` n'entre dans le fichier que confirmé par l'utilisateur ; sinon il reste une question ouverte. Le fichier n'est pas commité d'office (règle des commits de `workflow-sdd`).
+   Sous-feature : passer son statut à `cadrée (<fichier>)` dans le cadrage parent.
 6. Annoncer le parcours du niveau en une ligne (voir `workflow-sdd`, « Cadrage et niveaux ») et le démarrer. À découper : proposer de cadrer la première sous-feature.
 
 ## Fichier de cadrage

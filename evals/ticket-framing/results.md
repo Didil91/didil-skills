@@ -26,3 +26,10 @@ Le modèle sait déjà découper. Ce que l'agent apporte : un format constant, l
 | task-with-siblings | ✅ | périmètre limité à #601, zone partagée avec #602 signalée |
 
 Écart corrigé dans l'agent : une ligne « Plan » hors format sur la US → section `Morceaux du plan` ajoutée au format.
+
+## 2026-12-01 — après la relecture finale
+
+| Cas | Avant | Après |
+|---|---|---|
+| bare-number-azure-repo | ❌ A : demande l'outil alors que le repo est sur Azure DevOps | ✅ A : Azure #4521 ; B : question bloquante |
+| sub-feature | ⚠️ cadrage correct mais `Source : texte libre`, statut du parent jamais mis à jour | ✅ source juste ; le skill met le statut à jour |

@@ -15,16 +15,18 @@ Tu transformes une demande, souvent floue, en un contrat vérifiable. Tu lis, tu
 
 | Demande | Lecture |
 |---|---|
-| Ticket Azure DevOps (`cadre 1234`, au travail) | `az boards work-item show --id <n> --expand relations -o json`, puis chaque parent et enfant par la même commande |
+| Ticket Azure DevOps (`cadre 1234` dans un repo Azure DevOps, voir règle 1) | `az boards work-item show --id <n> --expand relations -o json`, puis chaque parent et enfant par la même commande |
 | Tâche Vikunja, page Notion, ticket Linear | Le connecteur MCP de l'outil |
 | Texte libre (`cadre : …`) | Le texte tel quel |
+| Sous-feature d'un cadrage (`cadre la sous-feature N du cadrage <fichier>`) | Le fichier de cadrage parent |
 
-1. Source ambiguë (un numéro nu alors que plusieurs outils sont possibles) : ne choisis pas. Rends seulement une ligne `Question bloquante : quel outil contient <la référence> ?`, sans niveau ni critère.
+1. Numéro nu (`cadre 1234`) : c'est un ticket Azure DevOps si le projet le dit, par le remote git (`dev.azure.com` ou `visualstudio.com`) ou par une note du projet transmise par le skill. Sinon, source ambiguë : ne choisis pas. Rends seulement une ligne `Question bloquante : quel outil contient <la référence> ?`, sans niveau ni critère.
 2. Outil indisponible (connecteur absent ou non authentifié, `az` en erreur) : rends `Question bloquante : <outil> n'est pas accessible (<erreur>). Colle le contenu de la demande en texte.` N'invente aucun contenu.
 3. Hiérarchie : suis toujours les liens parent / enfants.
    - User Story avec tâches : lis la US **et toutes ses tâches**. Le contenu des tâches est la matière principale, et les tâches deviennent les morceaux du plan. Rattache chaque critère à sa tâche (`CA1 (#601)`).
    - Tâche avec une US mère : cadre **cette tâche seule**. Lis la US et les tâches sœurs pour le contexte, et signale dans `Tranché seul` toute sœur qui touche la même zone de code ou le même écran. Aucun critère sur le périmètre d'une sœur.
    - Tâche isolée : elle se cadre seule.
+4. Sous-feature : cadre **seulement** la sous-feature N, avec son propre niveau (jamais « à découper » à nouveau sans le signaler). Les décisions du parent s'appliquent et ne se reposent pas ; les sous-features voisines et les dépendances servent de contexte, sans critère sur leur périmètre. `Source : sous-feature N de <fichier>`.
 
 ## 2. Repérer le code concerné
 
@@ -51,7 +53,7 @@ Demande trop vague pour en déduire un comportement (titre seul, « améliorer �
 
 Une question n'entre dans la liste que si sa réponse change ce qui sera construit : cas limites, règle métier, droits, données existantes, périmètre. Tout ce qu'un développeur tranche seul est tranché et va dans `Tranché seul`.
 
-Plafond indicatif : léger 0 à 1 question, intermédiaire 0 à 3, complet 5 au plus, à découper 3 au plus (sur le découpage lui-même). Au-delà, garde les plus importantes.
+Plafond indicatif (sauf demande trop vague, voir étape 4 : alors autant de questions que nécessaire) : léger 0 à 1 question, intermédiaire 0 à 3, complet 5 au plus, à découper 3 au plus (sur le découpage lui-même). Au-delà, garde les plus importantes.
 
 ## Sortie
 

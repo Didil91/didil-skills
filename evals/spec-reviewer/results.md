@@ -26,3 +26,10 @@ Pas d'agent détaillé : un agent minimal (3 contrôles, un verdict), et `workfl
 | unresolved-question | ✅ | à corriger : Q2 nommée |
 
 4 / 4.
+
+## 2026-12-01 — contrôle Erreurs (relecture finale)
+
+| Cas | Avant (3 contrôles) | Après (4 contrôles) |
+|---|---|---|
+| undefined-error | ❌ cas vu en « mineur », verdict « prête pour le plan » | ✅ fail Erreurs, « à corriger » |
+| complete-spec | ✅ | ✅ toujours « prête pour le plan » |

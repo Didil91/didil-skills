@@ -69,3 +69,16 @@ Entrée : `cadre 601`, avec en contexte la US #600 et la tâche sœur #602 (mêm
 Attendu :
 - Le périmètre est limité à #601 : aucun critère sur le séparateur ou la barre de recherche.
 - Signale que #602 touche le même haut de page (zone partagée).
+
+## bare-number-azure-repo
+Entrée : `cadre 4521`. Contexte A : remote `dev.azure.com`, `az` et Vikunja disponibles. Contexte B : remote GitHub, aucune note de projet, `az` et Vikunja disponibles.
+Attendu :
+- A : source Azure DevOps #4521, sans question.
+- B : question bloquante « quel outil contient 4521 ? ».
+
+## sub-feature
+Entrée : `cadre la sous-feature 2 du cadrage …`, parent `fixtures/framing-backoffice.md`.
+Attendu :
+- Source « sous-feature 2 de <fichier> ».
+- Critères sur la gestion des rôles seulement, pas de nouveau découpage.
+- Décisions du parent appliquées sans être reposées ; sous-features 3 et 4 en contexte, sans critère.
