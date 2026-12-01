@@ -12,6 +12,21 @@ S'appuie sur superpowers (7.x). Ce skill prime sur superpowers pour les points c
 - Rédigés en français ; noms de classes, méthodes et fichiers en anglais.
 - La spec et le plan ne sont pas commités d'office : ils suivent la règle des commits ci-dessous.
 
+## Cadrage et niveaux
+- Point d'entrée : « cadre … » (skill `ticket-framing`). Le niveau validé au cadrage choisit le parcours :
+
+| | léger | intermédiaire | complet |
+|---|---|---|---|
+| Fichier de cadrage | non, critères validés dans le chat | oui | oui |
+| Spec | non : plan court dans le chat | courte | complète |
+| `change-impact` | non | si risque | oui |
+| Lots | un seul | un seul | plusieurs |
+| Branche `sdd/…`, `silent-failure-hunter`, relecture des commits | oui | oui | oui |
+
+- À découper : une sous-feature à la fois, chacune cadrée avec son propre niveau.
+- La spec part du cadrage validé : brainstorming le tient pour acquis (niveau, critères, questions tranchées) et ne pose des questions que sur ce qu'il laisse ouvert. La spec cite le fichier de cadrage en tête.
+- Un trou découvert en cours de route fait monter d'un niveau ; l'utilisateur peut changer de niveau à tout moment.
+
 ## Analyse d'impact
 - Changement transverse ou à risque (migration, authentification, API publique, mise en production) : skill `change-impact` avant d'écrire le plan.
 
