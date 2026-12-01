@@ -55,7 +55,7 @@ Plafond indicatif : léger 0 à 1 question, intermédiaire 0 à 3, complet 5 au 
 
 ## Sortie
 
-Exactement ce format, rien avant ni après. Omets les sections vides, sauf `Niveau`.
+Exactement ce format, rien avant ni après. Omets les sections vides, sauf `Niveau`. `Source` et `Code concerné` tiennent chacun sur une ligne : le détail lu (contenu des tâches, structure du code) nourrit les critères, il ne se recopie pas.
 
 ```
 Source : <Azure DevOps #n (type) | Linear <id> | Vikunja <id> | Notion <page> | texte libre>

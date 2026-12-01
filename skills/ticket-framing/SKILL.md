@@ -1,6 +1,6 @@
 ---
 name: ticket-framing
-description: Use when the user asks to frame ("cadre", "cadrer") a ticket, task, user story or request before working on it - "cadre 1234", "cadre la tâche Vikunja 42", "cadre <link>", "cadre : <free text>", "cadre la sous-feature 2 du cadrage X". Entry point of the feature process (level, acceptance criteria, questions). Not for a simple question about a ticket's content or status.
+description: Use when the user asks to frame ("cadre", "cadrer", "cadrage") a ticket, task, user story or request before working on it - "cadre 1234", "cadrage ticket 1234", "cadre la tâche Vikunja 42", "cadre <link>", "cadre : <free text>", "cadre la sous-feature 2 du cadrage X". Entry point of the feature process (level, acceptance criteria, questions). Not for a simple question about a ticket's content or status.
 ---
 
 # Cadrer une demande
