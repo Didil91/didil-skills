@@ -32,11 +32,14 @@ Dans le `.claude/settings.json` commité du projet, pour que tout collaborateur 
 
 ## Le process feature
 
-1. `cadre 1234` (ticket Azure DevOps), `cadre <référence Vikunja / Notion>` ou `cadre : <demande en texte>` : l'agent `ticket-framer` (Sonnet) propose un niveau, des critères d'acceptation et les questions utiles.
+1. `cadre 1234` (ticket Azure DevOps, dans un repo Azure DevOps), `cadre <référence Vikunja / Notion>` ou `cadre : <demande en texte>` : l'agent `ticket-framer` (Sonnet) lit la demande et le code, propose un niveau, des critères d'acceptation (CA) et les questions utiles.
 2. Tu tranches ; le cadrage validé est le contrat.
 3. Le niveau (léger, intermédiaire, complet, à découper) choisit le parcours de `workflow-sdd` : spec ou non, nombre de lots.
+4. Avant le plan, l'agent `spec-reviewer` vérifie la spec contre le cadrage : critères, décisions, périmètre.
+5. Le plan affecte chaque critère à un lot. En fin de lot : `test-runner` (Haiku) lance les tests, `silent-failure-hunter` relit le diff, et un tableau Critère / Test montre que chaque critère a son test.
+6. Quand une consigne du plugin coince, l'agent note un papercut dans `~/.claude/didil-papercuts.md` : à relire pour corriger le plugin à la source.
 
-Cas d'évaluation et résultats : `evals/`.
+Les agents du process ont leurs cas d'évaluation, et leurs résultats (avec et sans eux quand c'est mesurable) : `evals/`.
 
 ## Avant de pousser
 
