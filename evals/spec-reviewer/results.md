@@ -22,3 +22,7 @@ Pas d'agent détaillé : un agent minimal (3 contrôles, un verdict), et `workfl
 |---|---|---|
 | complete-spec | ✅ | prête pour le plan, aucun faux défaut |
 | out-of-scope | ✅ | à corriger : export PDF ; 403 et erreur serveur reconnus comme servant CA4 / CA1 |
+| missing-criterion | ✅ | à corriger : CA3 nommé |
+| unresolved-question | ✅ | à corriger : Q2 nommée |
+
+4 / 4.

@@ -26,7 +26,7 @@ S'appuie sur superpowers (7.x). Ce skill prime sur superpowers pour les points c
 | Tableau Critère / Test | oui | oui | oui |
 
 - À découper : une sous-feature à la fois, chacune cadrée avec son propre niveau.
-- Avant le plan (intermédiaire et complet) : lancer l'agent `spec-reviewer` en lui donnant le chemin de la spec **et** celui du fichier de cadrage. Verdict « à corriger » : corriger la spec, relancer, puis seulement écrire le plan.
+- Avant le plan (intermédiaire et complet) : lancer l'agent `spec-reviewer` en lui donnant le chemin de la spec **et** celui du fichier de cadrage. Verdict « à corriger » : corriger la spec, relancer, puis seulement écrire le plan. Pas de verdict « prête pour le plan » (cadrage introuvable, agent en échec, ou encore « à corriger » après deux tours) : ne pas écrire le plan, le signaler à l'utilisateur.
 - La spec part du cadrage validé : brainstorming le tient pour acquis (niveau, critères, questions tranchées) et ne pose des questions que sur ce qu'il laisse ouvert. La spec cite le fichier de cadrage en tête.
 - Un trou découvert en cours de route fait monter d'un niveau ; l'utilisateur peut changer de niveau à tout moment.
 
@@ -36,7 +36,7 @@ S'appuie sur superpowers (7.x). Ce skill prime sur superpowers pour les points c
 ## Lots
 - Le plan regroupe les tâches en lots. Un lot compile, ses tests passent, et il se relit d'un bloc.
 - Petits lots par défaut : 1 à 3 tâches. Le découpage est validé par l'utilisateur avec le plan.
-- Avec un cadrage, le plan affecte chaque critère (CA) à un lot ; un critère ne reste jamais sans lot.
+- Avec un cadrage ou des critères validés dans le chat (niveau léger), le plan affecte chaque critère (CA) à un lot ; un critère ne reste jamais sans lot.
 - Le plan recommande un mode d'exécution (sous-agents ou natif) ; l'utilisateur choisit à chaque plan.
 
 ## Branches
@@ -52,7 +52,7 @@ S'appuie sur superpowers (7.x). Ce skill prime sur superpowers pour les points c
 ## Fin de lot
 1. Lancer l'agent `silent-failure-hunter` sur le diff du lot ; ses constats entrent dans la relecture. Lot transverse ou à risque : vérification « après l'implémentation » de `change-impact`.
 2. Un seul message de relecture, structuré par tâche : ce qui a été fait, impacts, choix pris sans l'utilisateur, choix qui lui restent. L'utilisateur creuse une tâche s'il le souhaite.
-3. Avec un cadrage, dans le même message, un tableau Critère / Test / Statut pour les critères affectés à ce lot ; le dernier lot reprend tous les critères. Un critère sans test est bloquant, sauf s'il est marqué « non testable automatiquement » avec la raison.
+3. Avec un cadrage ou des critères validés dans le chat, dans le même message, un tableau Critère / Test / Statut (`couvert`, `sans test`, `non testable : <raison>`) pour les critères affectés à ce lot ; le dernier lot reprend tous les critères. Un critère `sans test` bloque le rapatriement. `non testable` est seulement proposé avec sa raison : c'est l'utilisateur qui l'accepte ou non.
 4. Dans le même message, tous les commits du lot, chacun avec un tableau Fichier / Changement / Pourquoi tiré de `git show` et son message. L'utilisateur valide en une fois ou raye ce qui ne va pas.
 5. Après accord, rapatrier les commits tels quels sur la branche de l'utilisateur (`git merge --ff-only sdd/<plan>`, ou `git cherry-pick` des commits validés). Pas de squash : l'historique relu est celui qui est livré.
 6. Supprimer `sdd/<plan>` ; le lot suivant repart de la branche de l'utilisateur à jour.
