@@ -17,7 +17,7 @@ Point d'entrée du process feature : la demande devient un niveau, des critères
    - avec un ticket : `docs/superpowers/framing/<ticket>-<slug>.md` ;
    - sans ticket : `docs/superpowers/framing/YYYY-MM-DD-<slug>.md`.
 
-   Un critère encore marqué `(hypothèse)` n'entre dans le fichier que confirmé par l'utilisateur ; sinon il reste une question ouverte. Le fichier n'est pas commité d'office (règle des commits de `workflow-sdd`).
+   Un critère marqué `(hypothèse)` n'entre dans le fichier que si l'utilisateur l'a confirmé explicitement, critère par critère ; la confirmation s'écrit dans `Décisions` (`CA6 (hypothèse) → confirmé`). Une réponse à une autre question ne vaut pas confirmation. Sinon le critère reste une question ouverte. Le fichier n'est pas commité d'office (règle des commits de `workflow-sdd`).
    Sous-feature : passer son statut à `cadrée (<fichier>)` dans le cadrage parent.
 6. Annoncer le parcours du niveau en une ligne (voir `workflow-sdd`, « Cadrage et niveaux ») et le démarrer. À découper : proposer de cadrer la première sous-feature.
 
@@ -36,6 +36,9 @@ Date : YYYY-MM-DD
 ## Décisions
 - Q1 <question> → <réponse de l'utilisateur>
 - Tranché seul : <…>
+
+## Liens
+- <libellé> : <URL complète>
 
 ## Sous-features (à découper seulement)
 1. <nom> — livrable seul : <…> — dépend de : <…> — statut : à cadrer | cadrée (<fichier>)

@@ -33,3 +33,11 @@ Le modèle sait déjà découper. Ce que l'agent apporte : un format constant, l
 |---|---|---|
 | bare-number-azure-repo | ❌ A : demande l'outil alors que le repo est sur Azure DevOps | ✅ A : Azure #4521 ; B : question bloquante |
 | sub-feature | ⚠️ cadrage correct mais `Source : texte libre`, statut du parent jamais mis à jour | ✅ source juste ; le skill met le statut à jour |
+
+## 2026-12-01 — papercuts du cadrage réel de #13839
+
+| Cas | Avant | Après |
+|---|---|---|
+| figma-link | ❌ en réel sur #13839 : lien présent dans les tâches, seulement cité « non consultée » | ✅ section Liens avec l'URL complète, mention de #602 rattachée |
+
+Corrigés en règle, sans cas d'éval dédié (comportement de la session principale, observé en réel) : hypothèse confirmée explicitement dans `Décisions`, montée de niveau quand le périmètre s'étend.

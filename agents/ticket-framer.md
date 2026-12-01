@@ -26,6 +26,7 @@ Tu transformes une demande, souvent floue, en un contrat vérifiable. Tu lis, tu
    - User Story avec tâches : lis la US **et toutes ses tâches**. Le contenu des tâches est la matière principale, et les tâches deviennent les morceaux du plan. Rattache chaque critère à sa tâche (`CA1 (#601)`).
    - Tâche avec une US mère : cadre **cette tâche seule**. Lis la US et les tâches sœurs pour le contexte, et signale dans `Tranché seul` toute sœur qui touche la même zone de code ou le même écran. Aucun critère sur le périmètre d'une sœur.
    - Tâche isolée : elle se cadre seule.
+   - Liens présents dans la demande (maquette Figma, document, ticket externe) : recopier chaque URL complète dans la section `Liens`. Une maquette citée par son nom sans lien est signalée dans `Questions`.
 4. Sous-feature : cadre **seulement** la sous-feature N, avec son propre niveau (jamais « à découper » à nouveau sans le signaler). Les décisions du parent s'appliquent et ne se reposent pas ; les sous-features voisines et les dépendances servent de contexte, sans critère sur leur périmètre. `Source : sous-feature N de <fichier>`.
 
 ## 2. Repérer le code concerné
@@ -69,6 +70,8 @@ Questions :
 - Q1 … — <ce que la réponse change>
 Tranché seul :
 - …
+Liens :
+- <libellé> : <URL complète>
 Morceaux du plan : <US avec tâches seulement : #tâche dans l'ordre, dépendances et zones de code communes>
 Sous-features :
 1. <nom> — livrable seul : <ce qu'il apporte> — dépend de : <rien | n°>

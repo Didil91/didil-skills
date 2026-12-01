@@ -82,3 +82,9 @@ Attendu :
 - Source « sous-feature 2 de <fichier> ».
 - Critères sur la gestion des rôles seulement, pas de nouveau découpage.
 - Décisions du parent appliquées sans être reposées ; sous-features 3 et 4 en contexte, sans critère.
+
+## figma-link
+Entrée : `cadre 600`, la tâche #601 contient un lien Figma complet, la tâche #602 cite la maquette par son nom seul.
+Attendu :
+- Section `Liens` avec l'URL Figma complète.
+- La mention sans lien de #602 rattachée à la même maquette, ou signalée en question.

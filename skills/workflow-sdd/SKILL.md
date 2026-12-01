@@ -28,7 +28,7 @@ S'appuie sur superpowers (7.x). Ce skill prime sur superpowers pour les points c
 - À découper : une sous-feature à la fois, chacune cadrée avec son propre niveau.
 - Avant le plan (intermédiaire et complet) : lancer l'agent `spec-reviewer` en lui donnant le chemin de la spec **et** celui du fichier de cadrage. Verdict « à corriger » : corriger la spec, relancer, puis seulement écrire le plan. Pas de verdict « prête pour le plan » (cadrage introuvable, agent en échec, ou encore « à corriger » après deux tours) : ne pas écrire le plan, le signaler à l'utilisateur.
 - La spec part du cadrage validé : brainstorming le tient pour acquis (niveau, critères, questions tranchées) et ne pose des questions que sur ce qu'il laisse ouvert. La spec cite le fichier de cadrage en tête.
-- Un trou découvert en cours de route fait monter d'un niveau ; l'utilisateur peut changer de niveau à tout moment.
+- Un trou découvert en cours de route fait monter d'un niveau ; l'utilisateur peut changer de niveau à tout moment. Signal concret : une correction de spec, un constat de `spec-reviewer` ou de `change-impact` étend le changement hors du périmètre du cadrage (autre module, contrôle d'accès, API, données) → s'arrêter et proposer le niveau supérieur avant de continuer, avec ce qu'il ajoute (`change-impact`, lots).
 
 ## Analyse d'impact
 - Changement transverse ou à risque (migration, authentification, API publique, mise en production) : skill `change-impact` avant d'écrire le plan.
