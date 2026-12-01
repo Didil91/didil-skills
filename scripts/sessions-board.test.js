@@ -16,9 +16,9 @@ function createStatusDirectory(sessions) {
 
 test("waiting sessions come first, the longest wait on top", () => {
   const directory = createStatusDirectory([
-    { sessionId: "a", project: "Shope2", status: "running", updatedAt: minutesAgo(1) },
+    { sessionId: "a", project: "MonProjet", status: "running", updatedAt: minutesAgo(1) },
     { sessionId: "b", project: "Perso", status: "waiting", updatedAt: minutesAgo(3) },
-    { sessionId: "c", project: "Shope2", status: "waiting", updatedAt: minutesAgo(20) },
+    { sessionId: "c", project: "MonProjet", status: "waiting", updatedAt: minutesAgo(20) },
   ]);
   assert.deepStrictEqual(listSessions(directory, now).map((session) => session.sessionId), ["c", "b", "a"]);
 });
