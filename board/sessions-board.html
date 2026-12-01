@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessions Claude</title>
+<style>
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --fg: #1c2330; --muted: #64707f; --line: #dfe3ea;
+  --wait: #b45309; --wait-soft: #fff4e5; --run: #2f5bd3; --run-soft: #e8eefc;
+  --font: "Segoe UI", Inter, system-ui, sans-serif; --mono: "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #12161d; --surface: #1a202a; --fg: #e6e9ef; --muted: #98a2b1; --line: #2b3341;
+  --wait: #f2a64a; --wait-soft: #3a2a12; --run: #8aa7f5; --run-soft: #1f2a44; color-scheme: dark } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
+main { max-width: 960px; margin: 0 auto; padding: 28px 16px 48px; display: grid; gap: 18px; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 1.5rem; }
+.summary { color: var(--muted); }
+.summary b { color: var(--wait); }
+.list { display: grid; gap: 10px; }
+.session { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: start; }
+.session.waiting { border-left: 5px solid var(--wait); }
+.session.running { border-left: 5px solid var(--run); }
+.session.stale { opacity: 0.5; }
+.pill { font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.waiting .pill { background: var(--wait-soft); color: var(--wait); }
+.running .pill { background: var(--run-soft); color: var(--run); }
+.where { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.where span { color: var(--muted); font-weight: 400; }
+.age { color: var(--muted); font-size: 0.85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.question { grid-column: 2 / 4; min-width: 0; overflow-wrap: anywhere; }
+.path { grid-column: 2 / 4; color: var(--muted); font: 0.78rem var(--mono); overflow-wrap: anywhere; }
+.empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Sessions Claude</h1>
+    <span class="summary" id="summary">Chargement…</span>
+  </header>
+  <div class="list" id="list"></div>
+</main>
+<script>
+const LABELS = { waiting: "attend ta réponse", running: "en cours" };
+
+function describeAge(session) {
+  const minutes = session.minutesSinceUpdate;
+  const duration = minutes < 1 ? "moins d'une minute" : minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+  if (session.stale) return `sans nouvelles depuis ${duration}`;
+  return session.status === "waiting" ? `attend depuis ${duration}` : `actif il y a ${duration}`;
+}
+
+function renderSession(session) {
+  const element = document.createElement("article");
+  element.className = `session ${session.status}${session.stale ? " stale" : ""}`;
+  const pill = document.createElement("span");
+  pill.className = "pill";
+  pill.textContent = LABELS[session.status] || session.status;
+  const where = document.createElement("div");
+  where.className = "where";
+  where.textContent = session.project || "?";
+  const detail = document.createElement("span");
+  detail.textContent = ` · ${session.title || session.branch || "sans branche"}`;
+  where.append(detail);
+  const age = document.createElement("span");
+  age.className = "age";
+  age.textContent = describeAge(session);
+  element.append(pill, where, age);
+  if (session.status === "waiting" && session.lastMessage) {
+    const question = document.createElement("div");
+    question.className = "question";
+    question.textContent = session.lastMessage;
+    element.append(question);
+  }
+  const location = document.createElement("div");
+  location.className = "path";
+  location.textContent = session.cwd || "";
+  element.append(location);
+  return element;
+}
+
+async function refresh() {
+  try {
+    const sessions = await (await fetch("/sessions.json", { cache: "no-store" })).json();
+    const live = sessions.filter((session) => !session.stale);
+    const waitingCount = live.filter((session) => session.status === "waiting").length;
+    document.getElementById("summary").innerHTML = `<b>${waitingCount}</b> t'attend${waitingCount > 1 ? "ent" : ""} · ${live.length} active${live.length > 1 ? "s" : ""}`;
+    document.title = waitingCount > 0 ? `(${waitingCount}) Sessions Claude` : "Sessions Claude";
+    const list = document.getElementById("list");
+    list.replaceChildren(...(sessions.length ? sessions.map(renderSession) : [Object.assign(document.createElement("div"), { className: "empty", textContent: "Aucune session suivie. Elles apparaissent dès que tu envoies un message dans une session Claude Code." })]));
+  } catch {
+    document.getElementById("summary").textContent = "Serveur arrêté : relance /adil:sessions";
+  }
+}
+
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>
