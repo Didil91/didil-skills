@@ -41,6 +41,12 @@ Dans le `.claude/settings.json` commité du projet, pour que tout collaborateur 
 
 Les agents du process ont leurs cas d'évaluation, et leurs résultats (avec et sans eux quand c'est mesurable) : `evals/`.
 
+## Suivre plusieurs sessions
+
+Chaque session Claude Code écrit son état dans `~/.claude/didil-sessions/` (projet, branche, en cours ou en attente, dernière question). `/adil:sessions` ouvre http://localhost:4747 : les sessions qui attendent une réponse en haut, rafraîchi toutes les 2 secondes, avec le nombre d'attentes dans le titre de l'onglet.
+
+Problème connu : la notification Windows lancée par le hook n'apparaît pas (cause non vérifiée).
+
 ## Avant de pousser
 
 ```
