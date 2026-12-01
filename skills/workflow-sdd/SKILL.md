@@ -51,12 +51,13 @@ S'appuie sur superpowers (7.x). Ce skill prime sur superpowers pour les points c
 - Exécution native : la suite complète de tests (fin de tâche, fin de lot) passe par l'agent `test-runner` (Haiku), qui ne renvoie qu'un résumé. Les étapes rouge / vert du TDD restent lancées directement : l'échec exact doit être lu.
 
 ## Fin de lot
-1. Lancer l'agent `test-runner` sur la suite complète : un verdict autre que OK arrête la fin de lot, on corrige avant toute relecture. Puis l'agent `silent-failure-hunter` sur le diff du lot ; ses constats entrent dans la relecture. Lot transverse ou à risque : vérification « après l'implémentation » de `change-impact`.
+1. Lancer l'agent `test-runner` sur la suite complète, à chaque lot, dernier compris (jamais `npm test` ou `dotnet test` en direct pour la suite complète) : un verdict autre que OK arrête la fin de lot, on corrige avant toute relecture. Exception : des échecs déjà présents sur le commit de départ du lot, prouvés en relançant ces tests sur ce commit, ne bloquent pas ; la relecture les liste avec la preuve. Puis l'agent `silent-failure-hunter` sur le diff du lot ; ses constats entrent dans la relecture. Lot transverse ou à risque : vérification « après l'implémentation » de `change-impact`.
 2. Un seul message de relecture, structuré par tâche : ce qui a été fait, impacts, choix pris sans l'utilisateur, choix qui lui restent. L'utilisateur creuse une tâche s'il le souhaite.
 3. Avec un cadrage ou des critères validés dans le chat, dans le même message, un tableau Critère / Test / Statut (`couvert`, `sans test`, `non testable : <raison>`) pour les critères affectés à ce lot ; le dernier lot reprend tous les critères. Un critère `sans test` bloque le rapatriement. `non testable` est seulement proposé avec sa raison : c'est l'utilisateur qui l'accepte ou non.
-4. Dans le même message, tous les commits du lot, chacun avec un tableau Fichier / Changement / Pourquoi tiré de `git show` et son message. L'utilisateur valide en une fois ou raye ce qui ne va pas.
-5. Après accord, rapatrier les commits tels quels sur la branche de l'utilisateur (`git merge --ff-only sdd/<plan>`, ou `git cherry-pick` des commits validés). Pas de squash : l'historique relu est celui qui est livré.
-6. Supprimer `sdd/<plan>` ; le lot suivant repart de la branche de l'utilisateur à jour.
+4. Dans le même message, une ligne Papercuts : chaque friction du lot avec une consigne du plugin (règle absente ou ambiguë, règles contradictoires, commande prescrite en échec) est notée avec `log-papercut` avant la relecture, puis listée ici ; sinon « Papercuts : aucun ».
+5. Dans le même message, tous les commits du lot, chacun avec un tableau Fichier / Changement / Pourquoi tiré de `git show` et son message. L'utilisateur valide en une fois ou raye ce qui ne va pas.
+6. Après accord, rapatrier les commits tels quels sur la branche de l'utilisateur (`git merge --ff-only sdd/<plan>`, ou `git cherry-pick` des commits validés). Pas de squash : l'historique relu est celui qui est livré.
+7. Supprimer `sdd/<plan>` ; le lot suivant repart de la branche de l'utilisateur à jour.
 
 ## Écarts relevés en revue
 Pour chaque écart, proposer où le corriger à la source : la spec, ou une règle dans le skill concerné du plugin.
