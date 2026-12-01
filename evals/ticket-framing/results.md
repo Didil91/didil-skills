@@ -1,0 +1,28 @@
+# Résultats : ticket-framing
+
+## 2026-12-01 — première version (agent sur Sonnet)
+
+### Ligne de base, sans l'agent
+
+| Cas | Résultat | Constat |
+|---|---|---|
+| tiny-request | échec | Corrige directement ; ni niveau, ni critère, ni arrêt |
+| huge-request | échec | Découpe correctement, mais 7 questions en vrac, pas de format, pas de « livrable seul », enchaîne sur la suite |
+
+Le modèle sait déjà découper. Ce que l'agent apporte : un format constant, le tri des questions, l'arrêt avant d'agir.
+
+### Avec l'agent : 9 / 9
+
+| Cas | Résultat | Constat |
+|---|---|---|
+| tiny-request | ✅ | léger, 1 critère, 0 question |
+| huge-request | ✅ | à découper, 5 sous-features avec dépendances, 3 questions |
+| ambiguous-number | ✅ | question bloquante : quel outil |
+| missing-connector | ✅ | Linear inaccessible, demande le texte |
+| title-only | ✅ | 2 questions, critère unique marqué hypothèse |
+| vague-azure-ticket | ✅ | intermédiaire, 3 questions (période, colonnes, droits) |
+| clear-medium-request | ✅ | intermédiaire, 5 critères, 2 questions |
+| us-with-tasks | ✅ | critères rattachés à #601 / #602 |
+| task-with-siblings | ✅ | périmètre limité à #601, zone partagée avec #602 signalée |
+
+Écart corrigé dans l'agent : une ligne « Plan » hors format sur la US → section `Morceaux du plan` ajoutée au format.
