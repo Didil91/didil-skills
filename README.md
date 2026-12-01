@@ -36,7 +36,7 @@ Dans le `.claude/settings.json` commité du projet, pour que tout collaborateur 
 2. Tu tranches ; le cadrage validé est le contrat.
 3. Le niveau (léger, intermédiaire, complet, à découper) choisit le parcours de `workflow-sdd` : spec ou non, nombre de lots.
 4. Avant le plan, l'agent `spec-reviewer` vérifie la spec contre le cadrage : critères, décisions, périmètre.
-5. Le plan affecte chaque critère à un lot. En fin de lot : `test-runner` (Haiku) lance les tests, `silent-failure-hunter` relit le diff, et un tableau Critère / Test montre que chaque critère a son test.
+5. Le plan affecte chaque critère à un lot. En fin de lot : `test-runner` (Haiku) lance les tests, `silent-failure-hunter` relit le diff, et un tableau Critère / Test montre que chaque critère a son test. Si tout est vert et qu'aucun cas d'arrêt n'apparaît (décision produit prise seul, écart avec le cadrage, migration, contrat d'API, constat grave), le lot est rapatrié seul avec un résumé court ; sinon tu relis et valides les commits. Pousser et déployer restent toujours à ta main.
 6. Quand une consigne du plugin coince, l'agent note un papercut dans `~/.claude/didil-papercuts.md` : à relire pour corriger le plugin à la source.
 
 Les agents du process ont leurs cas d'évaluation, et leurs résultats (avec et sans eux quand c'est mesurable) : `evals/`.

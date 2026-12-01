@@ -27,6 +27,7 @@ Règles de base valables dans tous les projets.
 ## Git
 - Jamais de commit sur une branche de l'utilisateur sans son accord explicite pour ce commit précis.
 - Exception : sur une branche de travail d'agent (`sdd/…`, voir workflow-sdd), commits libres, jamais poussés.
+- Exception : en fin de lot `workflow-sdd` sans cas d'arrêt, le rapatriement de `sdd/…` sur la branche de l'utilisateur est couvert par l'accord donné au plan. Jamais de push sans accord.
 - Messages de commit en français, au format `[Scope] Sujet : ce qui change`.
   - Scope = la zone du projet touchée, un seul par commit : `[API]`, `[Mobile]`, `[Site]`, `[Auth]`, `[Doc]`… La liste propre au projet se lit dans son historique (`git log`) ou son `CLAUDE.md`.
   - Pas de préfixe Conventional Commits (`feat:`, `fix:`, `docs(…):`).
