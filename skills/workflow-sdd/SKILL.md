@@ -19,11 +19,13 @@ S'appuie sur superpowers (7.x). Ce skill prime sur superpowers pour les points c
 |---|---|---|---|
 | Fichier de cadrage | non, critères validés dans le chat | oui | oui |
 | Spec | non : plan court dans le chat | courte | complète |
+| `spec-reviewer` | non | oui | oui |
 | `change-impact` | non | si risque | oui |
 | Lots | un seul | un seul | plusieurs |
 | Branche `sdd/…`, `silent-failure-hunter`, relecture des commits | oui | oui | oui |
 
 - À découper : une sous-feature à la fois, chacune cadrée avec son propre niveau.
+- Avant le plan (intermédiaire et complet) : lancer l'agent `spec-reviewer` en lui donnant le chemin de la spec **et** celui du fichier de cadrage. Verdict « à corriger » : corriger la spec, relancer, puis seulement écrire le plan.
 - La spec part du cadrage validé : brainstorming le tient pour acquis (niveau, critères, questions tranchées) et ne pose des questions que sur ce qu'il laisse ouvert. La spec cite le fichier de cadrage en tête.
 - Un trou découvert en cours de route fait monter d'un niveau ; l'utilisateur peut changer de niveau à tout moment.
 
