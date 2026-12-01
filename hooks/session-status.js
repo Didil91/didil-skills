@@ -98,15 +98,15 @@ function showToast(toast) {
 }
 
 function showWindowsToast(toast) {
-  const escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const toastXml = `<toast><visual><binding template="ToastGeneric"><text>${escapeXml(toast.title)}</text><text>${escapeXml(toast.body)}</text></binding></visual></toast>`;
+  const quote = (text) => "'" + text.replace(/'/g, "''") + "'";
   const script = [
     "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null",
-    "[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom, ContentType = WindowsRuntime] > $null",
-    "$document = New-Object Windows.Data.Xml.Dom.XmlDocument",
-    `$document.LoadXml('${toastXml.replace(/'/g, "''")}')`,
-    "$notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe')",
-    "$notifier.Show([Windows.UI.Notifications.ToastNotification]::new($document))",
+    "$template = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)",
+    "$texts = $template.GetElementsByTagName('text')",
+    `$texts.Item(0).AppendChild($template.CreateTextNode(${quote(toast.title)})) > $null`,
+    `$texts.Item(1).AppendChild($template.CreateTextNode(${quote(toast.body)})) > $null`,
+    "$notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe')",
+    "$notifier.Show([Windows.UI.Notifications.ToastNotification]::new($template))",
   ].join("; ");
   const encodedScript = Buffer.from(script, "utf16le").toString("base64");
   spawn("powershell.exe", ["-NoProfile", "-EncodedCommand", encodedScript], { detached: true, stdio: "ignore", windowsHide: true }).unref();
