@@ -9,9 +9,9 @@ Point d'entrée du process feature : la demande devient un niveau, des critères
 
 ## Étapes
 
-1. Lancer l'agent `ticket-framer` avec la demande telle que l'utilisateur l'a donnée, le repo courant et, pour une sous-feature, le fichier de cadrage parent et le numéro de la sous-feature.
+1. Lancer l'agent `ticket-framer` avec la demande telle que l'utilisateur l'a tapée (la référence du ticket, pas son contenu), le repo courant et, pour une sous-feature, le fichier de cadrage parent et le numéro de la sous-feature. Ne pas lire le ticket ni explorer le code soi-même : c'est le travail de l'agent, sur un modèle moins cher. Une note mémoire du projet sur l'accès à l'outil de tickets se transmet à l'agent telle quelle.
 2. Si l'agent rend une `Question bloquante`, la poser à l'utilisateur et relancer l'agent avec la réponse.
-3. Présenter la sortie de l'agent telle quelle, puis s'arrêter : l'utilisateur répond aux questions, corrige le niveau, les critères ou le découpage.
+3. Recopier la sortie de l'agent mot pour mot, dans son format (`CAn (#tâche) Quand …, alors …`) : ne pas la reformuler, la résumer ni la remettre en forme. Seul ajout permis, après elle : un avertissement que l'agent n'a pas pu voir (une ligne). Puis s'arrêter : l'utilisateur répond aux questions, corrige le niveau, les critères ou le découpage.
 4. Intégrer les réponses : chaque question tranchée devient une décision écrite, un critère ajouté ou modifié. Ne relancer l'agent que si les réponses changent le périmètre.
 5. Écrire le cadrage validé (sauf niveau léger : il reste dans le chat) :
    - avec un ticket : `docs/superpowers/framing/<ticket>-<slug>.md` ;
