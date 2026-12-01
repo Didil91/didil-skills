@@ -48,3 +48,11 @@ test("an unreadable file is skipped, not fatal", () => {
   fs.writeFileSync(path.join(directory, "broken.json"), "{ half written");
   assert.deepStrictEqual(listSessions(directory, now).map((session) => session.sessionId), ["ok"]);
 });
+
+test("running sessions keep a stable order by project name", () => {
+  const directory = createStatusDirectory([
+    { sessionId: "z", project: "Zeta", status: "running", updatedAt: minutesAgo(9) },
+    { sessionId: "a", project: "Alpha", status: "running", updatedAt: minutesAgo(1) },
+  ]);
+  assert.deepStrictEqual(listSessions(directory, now).map((session) => session.sessionId), ["a", "z"]);
+});

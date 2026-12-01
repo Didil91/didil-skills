@@ -25,7 +25,8 @@ function compareSessions(left, right) {
   if (left.stale !== right.stale) return left.stale ? 1 : -1;
   const statusGap = (STATUS_ORDER[left.status] ?? 2) - (STATUS_ORDER[right.status] ?? 2);
   if (statusGap !== 0) return statusGap;
-  return right.minutesSinceUpdate - left.minutesSinceUpdate;
+  if (left.status === "waiting") return right.minutesSinceUpdate - left.minutesSinceUpdate;
+  return (left.project || "").localeCompare(right.project || "") || (left.cwd || "").localeCompare(right.cwd || "");
 }
 
 function readSession(file) {
