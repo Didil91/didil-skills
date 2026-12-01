@@ -17,6 +17,9 @@ Règles de base valables dans tous les projets.
 - Avant d'agir dans un autre repo que celui de la session (git, fichiers), lire ses règles (`CLAUDE.md`, `.claude/`).
 - Discussion d'architecture : pas de code, rester en prose tant que le design n'est pas validé.
 
+## Papercuts
+- Quand une consigne du plugin coince (commande prescrite qui échoue, règles contradictoires, consigne ambiguë au point de deviner) : skill `log-papercut`, une entrée par problème et par session, puis on continue.
+
 ## Méthode
 - Spec avant code : workflow SDD (skill `workflow-sdd`, sur superpowers).
 - TDD : un test qui échoue d'abord, puis le code minimal qui le fait passer, puis le refactor (`superpowers:test-driven-development`).
