@@ -12,7 +12,7 @@ function applyHookEvent(hookInput, previousState, context) {
   if (hookInput.hook_event_name === "SessionEnd") return null;
   const state = {
     sessionId: hookInput.session_id,
-    project: path.basename(hookInput.cwd || ""),
+    project: path.basename(context.repositoryRoot || hookInput.cwd || ""),
     cwd: hookInput.cwd,
     branch: context.branch,
     title: hookInput.session_title || previousState?.title || null,
@@ -34,8 +34,9 @@ function summarizeMessage(text) {
     .split("\n")
     .map((line) => line.replace(/\s+/g, " ").trim())
     .filter(Boolean);
-  const questions = lines.filter((line) => line.endsWith("?"));
-  const chosen = questions.length > 0 ? questions[questions.length - 1] : lines[0] || "";
+  const questions = lines.filter((line) => line.includes("?"));
+  const lastQuestion = questions[questions.length - 1];
+  const chosen = lastQuestion ? lastQuestion.slice(0, lastQuestion.lastIndexOf("?") + 1) : lines[0] || "";
   if (chosen.length <= SUMMARY_MAX_LENGTH) return chosen;
   return chosen.slice(0, SUMMARY_MAX_LENGTH - 1) + "…";
 }
@@ -64,7 +65,7 @@ function handleHookInput(hookInput) {
     if (toast) showToast(toast);
     return;
   }
-  const context = { now: new Date().toISOString(), branch: readBranch(hookInput.cwd) };
+  const context = { now: new Date().toISOString(), branch: readGit(hookInput.cwd, ["branch", "--show-current"]), repositoryRoot: readGit(hookInput.cwd, ["rev-parse", "--show-toplevel"]) };
   const state = applyHookEvent(hookInput, previousState, context);
   writeState(statusFile, state);
 }
@@ -83,9 +84,9 @@ function writeState(statusFile, state) {
   fs.writeFileSync(statusFile, JSON.stringify(state, null, 2));
 }
 
-function readBranch(cwd) {
+function readGit(cwd, gitArguments) {
   try {
-    return execFileSync("git", ["-C", cwd, "branch", "--show-current"], { encoding: "utf8", timeout: 1500 }).trim() || null;
+    return execFileSync("git", ["-C", cwd, ...gitArguments], { encoding: "utf8", timeout: 1500 }).trim() || null;
   } catch {
     // Pas un dépôt git, ou git absent : la session reste identifiée par son projet.
     return null;

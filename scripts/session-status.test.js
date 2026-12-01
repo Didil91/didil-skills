@@ -52,3 +52,17 @@ test("permission notification shows the permission message", () => {
 test("other notification types are ignored", () => {
   assert.strictEqual(describeNotification({ project: "MonProjet" }, { notification_type: "auth_success" }), null);
 });
+
+test("summary keeps the question even when the line goes on after it", () => {
+  assert.strictEqual(summarizeMessage("Ça marche.\n\nJe la fais ? C'est une petite correction."), "Je la fais ?");
+});
+
+test("project is the git repository name, not the current subfolder", () => {
+  const state = applyHookEvent({ ...base, cwd: "C:/dev/MonProjet/Web/ClientApp", hook_event_name: "UserPromptSubmit", prompt: "x" }, null, { ...context, repositoryRoot: "C:/dev/MonProjet" });
+  assert.strictEqual(state.project, "MonProjet");
+});
+
+test("project falls back to the folder name outside a git repository", () => {
+  const state = applyHookEvent({ ...base, cwd: "C:/dev/Notes", hook_event_name: "UserPromptSubmit", prompt: "x" }, null, { ...context, repositoryRoot: null });
+  assert.strictEqual(state.project, "Notes");
+});
