@@ -14,7 +14,7 @@ function validatePlugin(rootDirectory) {
 
 function validateSkills(rootDirectory) {
   const skillsDirectory = path.join(rootDirectory, "skills");
-  if (!fs.existsSync(skillsDirectory)) return [];
+  if (!fs.existsSync(skillsDirectory)) return ["skills/ : dossier absent"];
   const problems = [];
   for (const skillName of fs.readdirSync(skillsDirectory)) {
     const skillFile = path.join("skills", skillName, "SKILL.md");
@@ -31,14 +31,14 @@ function validateSkills(rootDirectory) {
 
 function validateAgents(rootDirectory) {
   const agentsDirectory = path.join(rootDirectory, "agents");
-  if (!fs.existsSync(agentsDirectory)) return [];
+  if (!fs.existsSync(agentsDirectory)) return ["agents/ : dossier absent"];
   const problems = [];
   for (const fileName of fs.readdirSync(agentsDirectory).filter((name) => name.endsWith(".md"))) {
     const agentFile = path.join("agents", fileName);
     const frontmatter = readFrontmatter(path.join(rootDirectory, agentFile));
     const agentName = path.basename(fileName, ".md");
     problems.push(...validateNameAndDescription(agentFile, frontmatter, agentName));
-    if (frontmatter.model !== undefined && !isKnownModel(frontmatter.model)) {
+    if (frontmatter?.model !== undefined && !isKnownModel(frontmatter.model)) {
       problems.push(`${agentFile} : modèle inconnu « ${frontmatter.model} »`);
     }
   }
@@ -53,6 +53,7 @@ function validateVersion(rootDirectory) {
 }
 
 function validateNameAndDescription(file, frontmatter, expectedName) {
+  if (frontmatter === null) return [`${file} : en-tête absent (bloc --- avec name et description)`];
   const problems = [];
   if (frontmatter.name !== expectedName) {
     problems.push(`${file} : name « ${frontmatter.name} » différent de « ${expectedName} »`);
@@ -70,7 +71,7 @@ function isKnownModel(model) {
 function readFrontmatter(absoluteFile) {
   const content = fs.readFileSync(absoluteFile, "utf8").replace(/\r\n/g, "\n");
   const match = content.match(/^---\n([\s\S]*?)\n---/);
-  if (!match) return {};
+  if (!match) return null;
   const frontmatter = {};
   for (const line of match[1].split("\n")) {
     const separatorIndex = line.indexOf(":");

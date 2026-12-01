@@ -70,6 +70,27 @@ test("invalid plugin version", () => {
   assert.match(problems[0], /version/);
 });
 
+test("missing skills directory", () => {
+  const rootDirectory = createPlugin({ "skills/angular/SKILL.md": null });
+  const problems = validatePlugin(rootDirectory);
+  assert.strictEqual(problems.length, 1);
+  assert.match(problems[0], /skills.*dossier absent/);
+});
+
+test("missing agents directory", () => {
+  const rootDirectory = createPlugin({ "agents/reviewer.md": null });
+  const problems = validatePlugin(rootDirectory);
+  assert.strictEqual(problems.length, 1);
+  assert.match(problems[0], /agents.*dossier absent/);
+});
+
+test("skill without frontmatter", () => {
+  const rootDirectory = createPlugin({ "skills/angular/SKILL.md": "# Angular\n" });
+  const problems = validatePlugin(rootDirectory);
+  assert.strictEqual(problems.length, 1);
+  assert.match(problems[0], /en-tête absent/);
+});
+
 test("real repository is valid", () => {
   const repositoryRoot = path.join(__dirname, "..");
   assert.deepStrictEqual(validatePlugin(repositoryRoot), []);
